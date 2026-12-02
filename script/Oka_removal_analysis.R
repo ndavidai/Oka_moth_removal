@@ -74,36 +74,36 @@ str(removal_counts)
 removal_counts$quantity_removed <- as.factor(removal_counts$quantity_removed)
 
 ##with site as a random effect 
-m0 <- clmm(
-  quantity_removed ~ tree_species +
-    removal_height_cm +
-    distance_from_site_m +
-    dbh_cm + 
-    (1 | Site_ID),
-  data = removal_counts)
-summary(m0)
+#m0 <- clmm(
+#  quantity_removed ~ tree_species +
+ #   removal_height_cm +
+  #  distance_from_site_m +
+   # dbh_cm + 
+    #(1 | Site_ID),
+  #data = removal_counts)
+#summary(m0)
 
 ##adding interaction terms, one at a time
 
 ##Species × Height - Are egg masses more common higher on certain tree species?
-m1 <- clmm(
-  quantity_removed ~ tree_species * removal_height_cm +
-    distance_from_site_m +
-    dbh_cm +
-    (1 | Site_ID),
-  data = removal_counts)
-summary(m1)
+#m1 <- clmm(
+ # quantity_removed ~ tree_species * removal_height_cm +
+  #  distance_from_site_m +
+   # dbh_cm +
+    #(1 | Site_ID),
+  #data = removal_counts)
+#summary(m1)
 
 ##Distance × Height - more eggs near human disturbance?
-m2 <- clmm(
-  quantity_removed ~ tree_species +
-    removal_height_cm * distance_from_site_m +
-    dbh_cm +
-    (1 | Site_ID),
-  data = removal_counts)
-summary(m2)
+#m2 <- clmm(
+ # quantity_removed ~ tree_species +
+  #  removal_height_cm * distance_from_site_m +
+   # dbh_cm +
+    #(1 | Site_ID),
+#  data = removal_counts)
+#summary(m2)
 
-anova(m0, m1, m2)
+#anova(m0, m1, m2)
 
 #getting a Hessian warning in m1, with the tree species and removal height
 #interaction term, because some of the combinations
